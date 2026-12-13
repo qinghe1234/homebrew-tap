@@ -7,6 +7,11 @@ cask "fanctrl" do
   desc "Menu bar fan speed control for Apple Silicon Macs"
   homepage "https://github.com/qinghe1234/FanCtrl"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   app "FanCtrl.app"
 
   uninstall quit: "com.fanctrl.app"
@@ -15,4 +20,9 @@ cask "fanctrl" do
     "~/Library/Preferences/com.fanctrl.app.plist",
     "~/Library/LaunchAgents/com.fanctrl.app.plist",
   ]
+
+  caveats <<~EOS
+    首次运行 FanCtrl 会引导安装后台服务（需输入一次管理员密码）。
+    完整安装包（含后台服务）也可从 GitHub Releases 下载 FanCtrl-<版本>.pkg。
+  EOS
 end
