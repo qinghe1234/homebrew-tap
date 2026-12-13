@@ -12,9 +12,11 @@ cask "fanctrl" do
     strategy :github_latest
   end
 
-  app "FanCtrl.app"
+  pkg "FanCtrl-#{version}.pkg"
 
-  uninstall quit: "com.fanctrl.app"
+  uninstall pkgutil:   "com.fanctrl.pkg",
+            launchctl: "com.fanctrl.daemon",
+            quit:      "com.fanctrl.app"
 
   zap trash: [
     "~/Library/Preferences/com.fanctrl.app.plist",
@@ -22,7 +24,7 @@ cask "fanctrl" do
   ]
 
   caveats <<~EOS
-    首次运行 FanCtrl 会引导安装后台服务（需输入一次管理员密码）。
-    完整安装包（含后台服务）也可从 GitHub Releases 下载 FanCtrl-<版本>.pkg。
+    安装过程会请求一次管理员密码（pkg 需要写入 /Library/LaunchDaemons 与 /usr/local）。
+    如需彻底卸载后台服务，请在 App 内「设置… → 卸载 FanCtrl」操作。
   EOS
 end
